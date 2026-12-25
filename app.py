@@ -33,7 +33,10 @@ def extract(upload):
             if sum(item.file_size for item in archive.infolist()) > 15_000_000:
                 raise ValueError
         upload.stream.seek(0)
-        return " ".join(p.text for p in Document(upload.stream).paragraphs)
+        document = Document(upload.stream)
+        chunks = [p.text for p in document.paragraphs]
+        chunks.extend(cell.text for table in document.tables for row in table.rows for cell in row.cells)
+        return " ".join(chunks)
     raise ValueError
 
 
@@ -63,7 +66,7 @@ def compare():
     if not a or not b or max(len(cv), len(job)) > 50000:
         return {"error": "Include readable English text in both fields (up to 50,000 characters each)."}, 400
     required = SKILLS.intersection(b)
-    return {"score": similarity(a, b), "shared": sorted(required.intersection(a)),
+    return {"preview": cv[:1500], "characters": len(cv), "score": similarity(a, b), "shared": sorted(required.intersection(a)),
             "missing": sorted(required.difference(a))}
 
 

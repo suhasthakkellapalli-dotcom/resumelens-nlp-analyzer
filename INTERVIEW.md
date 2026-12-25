@@ -9,7 +9,7 @@
 
 ## One-minute pitch
 
-I built ResumeLens to help users compare a résumé with a job description using word overlap and a curated skills list. Python Flask handles uploads. pypdf reads PDFs and python-docx reads Word paragraphs. Counter stores term frequencies. app.py extracts text, tokenizes it and computes cosine similarity between two TF-IDF vectors. Separately it checks required skills against the résumé. A simple word split loses C++ punctuation. A regular expression preserves suffixes and dotted terms. For a quick demo, here is what I would do. Try the sample, inspect Docker and AWS, then add Docker to the résumé and compare again. I used browser automation to check the main workflow and a narrow screen. Two documents provide limited context. Scanned PDFs, Word tables and synonyms may be missed. Use trusted documents only. I would add extraction previews and test against a labeled dataset.
+I built ResumeLens to help users compare a résumé with a job description using word overlap and a curated skills list. Python Flask handles uploads. pypdf reads PDFs and python-docx reads Word paragraphs. Counter stores term frequencies. app.py extracts text, tokenizes it and computes cosine similarity between two TF-IDF vectors. Separately it checks required skills against the résumé. A simple word split loses C++ punctuation. A regular expression preserves suffixes and dotted terms. For a quick demo, here is what I would do. Try the sample, inspect Docker and AWS, then add Docker to the résumé and compare again. I used browser automation to check the main workflow and a narrow screen. Two documents provide limited context. Scanned PDFs, Word tables and synonyms may be missed. Use trusted documents only. I would test against a labeled dataset.
 
 ## Interview practice
 
@@ -71,4 +71,9 @@ Two documents provide limited context. Scanned PDFs, Word tables and synonyms ma
 
 ### 15. What would you build next?
 
-I would add extraction previews and test against a labeled dataset.
+I would test against a labeled dataset.
+
+
+## Release walkthrough
+
+Check the extracted text before interpreting a score. The comparison response includes preview (the first 1,500 characters) and character count. Word extraction includes table cells and paragraphs.

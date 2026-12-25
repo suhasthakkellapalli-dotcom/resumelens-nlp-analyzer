@@ -2,6 +2,10 @@
 
 Compare a résumé with a job description using word overlap and a curated skills list.
 
+## Try this feature
+
+Check the extracted text before interpreting a score. The comparison response includes preview (the first 1,500 characters) and character count. Word extraction includes table cells and paragraphs.
+
 ## Quick demonstration
 
 Try the sample, inspect Docker and AWS, then add Docker to the résumé and compare again.
@@ -54,6 +58,6 @@ node test.cjs
 
 ## Limitations and next steps
 
-Two documents provide limited context. Scanned PDFs, Word tables and synonyms may be missed. Use trusted documents only. I would add extraction previews and test against a labeled dataset.
+Two documents provide limited context. Scanned PDFs, Word tables and synonyms may be missed. Use trusted documents only. A labeled dataset would help quantify matching quality.
 
-Recommended license is MIT. Review before adding a license. See [interview guide](INTERVIEW.md).
+See [interview guide](INTERVIEW.md).

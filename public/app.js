@@ -52,4 +52,13 @@ bind("match", async () => {
     box.append(element("strong", text));
     $("results").append(box);
   }
+  const preview = element("details", "");
+  preview.append(
+    element(
+      "summary",
+      "Review extracted text · " + data.characters + " characters",
+    ),
+    element("pre", data.preview + (data.characters > 1500 ? "…" : "")),
+  );
+  $("results").append(preview);
 });
