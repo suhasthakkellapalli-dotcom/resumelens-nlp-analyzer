@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ResumeLens</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>ResumeLens</b><small>LOCAL WORKSPACE &nbsp; / &nbsp; RESUMELENS</small>
+    </header>
+    <h1>Find the skill gaps</h1>
+    <p>
+      Compare a résumé with a job description using word overlap and a curated
+      skills list.
+    </p>
+    <output id="status" role="alert"></output
+    ><button id="sample" class="light">Try a sample</button>
+    <form id="match">
+      <div class="grid">
+        <section>
+          <h2>01 · Résumé</h2>
+          <label
+            >Paste text<textarea
+              name="cv"
+              id="cv"
+              maxlength="50000"
+            ></textarea></label
+          ><label
+            >Or use a PDF or DOCX instead (3 MB)<input
+              id="file"
+              type="file"
+              name="file"
+              accept=".pdf,.docx"
+          /></label>
+        </section>
+        <section>
+          <h2>02 · Job description</h2>
+          <label
+            >Role and requirements<textarea
+              name="job"
+              id="job"
+              maxlength="50000"
+              required
+            ></textarea>
+          </label>
+          <p>Text similarity only. This is not a hiring prediction.</p>
+        </section>
+      </div>
+      <button>Compare documents</button>
+    </form>
+    <div class="grid" id="results"></div>
+  </main>
+  <script src="app.js" defer></script>
+</html>
